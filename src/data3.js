@@ -1,0 +1,258 @@
+// Moduły treningowe. ch: 1 = film bez transkrypcji, podpowiedzi oznaczają rozdziały i zadania do obserwacji.
+const M = [
+{ id: 'praktyka-celowa', n: 'Trening celowy', en: 'deliberate practice · piramida · nagrywanie',
+  why: 'Same metry na ścianie nie uczą techniki. Uczy wspinanie z intencją: łatwiejsze drogi, jeden cel, powtórki i informacja zwrotna od partnera albo z nagrania.',
+  clips: [
+    { v: 'zxW-b2pFu5U', a: 72, b: 113, n: 'Śmieciowe metry', tips: [
+      [76, 'b', 'Błąd: wejść na górę byle jak, bez dbania o technikę.'],
+      [85, 'i', 'To tak zwane śmieciowe metry – dużo wspinania, mało nauki.'],
+      [89, 'k', 'Celowa praktyka: wspinanie z intencją dobrego ruchu.'],
+      [94, 'k', 'Na początku umiejętności szlifuje się głównie poniżej maksimum.'],
+      [102, 'o', 'Łatwiejsze problemy, uwaga na ruch, powtórki i szlifowanie ekonomii.']] },
+    { v: 'XlHh2V-BFMo', a: 16, b: 125, n: 'Piramida, partner, nagranie', tips: [
+      [18, 'k', 'Zbuduj piramidę dróg: szeroka baza łatwiejszych, nie zawsze na maksa.'],
+      [28, 'k', 'Wspinaj się w różnym terenie i stylu.'],
+      [34, 'o', 'Umiejętności łatwiej szlifować poniżej limitu – na projekcie już je masz.'],
+      [49, 'o', 'Sukcesy podtrzymują motywację.'],
+      [56, 'k', 'Próbuj dróg z innymi – dwie głowy szybciej rozwiążą problem.'],
+      [79, 'l', 'Obserwując innych, zobaczysz, gdzie sam popełniasz błędy.'],
+      [90, 'k', 'Nagrywaj się podczas wspinania.'],
+      [110, 'l', 'Na nagraniu szukaj pozycji ciała oraz ułożenia dłoni i stóp.']] }],
+  how: ['Większość sesji technicznej spędzaj na drogach 1–2 stopnie poniżej maksimum.', 'Jeden cel techniczny na sesję, np. ciche stopy albo skręt.', 'Powtarzaj ten sam problem, aż ruch będzie ekonomiczny.', 'Nagrywaj kluczowe próby i oglądaj je z partnerem.'],
+  err: ['Dużo przejść bez celu – śmieciowe metry.', 'Ciągłe wspinanie na maksa.', 'Wspinanie bez żadnej informacji zwrotnej.'],
+  drill: ['Piramida: na jeden projekt 3–4 drogi stopień niżej i 6–8 dwa stopnie niżej.', 'Sesja „jeden cel”: 45 minut na jedną technikę z tej aplikacji.'],
+  next: 'Każda sesja ma nazwany cel techniczny, a co tydzień oglądasz co najmniej jedno swoje nagranie.' },
+
+{ id: 'flash', n: 'Flash: taktyka pierwszej próby', en: 'flash',
+  why: 'Flash to bardziej taktyka niż technika: dokładne czytanie, plan A i B, przygotowane chwyty i pełne zaangażowanie w jedyną pierwszą próbę.',
+  clips: [
+    { v: 'EBYpXAii9WQ', a: 505, b: 965, n: 'Sesja flash', tips: [
+      [506, 'i', 'Flash to bardziej taktyka niż technika.'],
+      [527, 'k', 'Zawodnicze problemy są ryzykowne i trudne do flasha – zacznij od dokładnego czytania.'],
+      [544, 'k', 'Ułóż sekwencję: tu duży skok do chwytu z wgłębieniem z tyłu.'],
+      [559, 'l', 'Obejrzyj z bliska profil chwytu.'],
+      [577, 'k', 'Odgrywaj ruchy rękami pod ścianą.'],
+      [591, 'k', 'Plan A to podstawa, ale bądź gotów zmienić go na ścianie.'],
+      [605, 'k', 'Wyczyść chwyty – tarcie ma znaczenie.'],
+      [620, 'b', 'Potem pełne zaangażowanie – żadnych prób na pół gwizdka.'],
+      [630, 'k', 'Wspinasz się z kimś innego wzrostu albo o innych mocnych stronach?'],
+      [649, 'k', 'Nie kopiuj go jeden do jednego – pomyśl, co u Ciebie będzie inaczej.'],
+      [672, 'l', 'Typowy zawodniczy problem: duże chwyty, liczy się sekwencja.'],
+      [713, 'k', 'Ślady gumy i magnezji podpowiadają, jak łapać chwyty.'],
+      [728, 'k', 'Zmiana planu w trakcie próby.'],
+      [788, 'o', 'Ślad gumy na chwycie po lewej podsunął nowe rozwiązanie.'],
+      [804, 'l', 'Płyta: zaplanuj sekwencję stóp.'],
+      [960, 'o', 'Nie wszystkie problemy uda się zrobić flashem – to normalne.']] }],
+  how: ['Czytaj problem dłużej niż zwykle: chwyty, ręce, stopy, pozycje końcowe.', 'Podejdź i obejrzyj profile chwytów; szukaj śladów gumy i magnezji.', 'Odegraj sekwencję, przygotuj plan A i plan B.', 'Wyczyść chwyty i zaangażuj się w pełni w pierwszą próbę.'],
+  err: ['Próba na pół gwizdka.', 'Kopiowanie sekwencji kogoś o innym wzroście.', 'Trzymanie się planu A mimo sygnałów, że nie działa.'],
+  drill: ['Sesja flash: 5–6 nowych problemów, jedna próba na każdy, 2–3 minuty czytania.', 'Po sesji zanotuj, które przewidywania się sprawdziły.'],
+  next: 'Regularnie flashujesz problemy o stopień poniżej swojego maksimum.' },
+
+{ id: 'eliminacje-projekt', n: 'Eliminacje i projekt jak na zawodach', en: 'eliminates · comp project',
+  why: 'Wyłączanie chwytów z gotowych problemów tworzy nowe, nietypowe ruchy. Projekt z limitem czasu i prób uczy pracy pod presją i szukania najekonomiczniejszej bety.',
+  clips: [
+    { v: 'iqAgfCx2Sqo', a: 334, b: 545, n: 'Eliminacje', tips: [
+      [336, 'i', 'Eliminacje: wyłączasz chwyty z gotowych problemów.'],
+      [347, 'k', 'Na łatwych problemach wymuś pracę nóg albo ruchy z odbicia.'],
+      [355, 'k', 'Wyłączenie kluczowego chwytu całkiem zmienia ruch.'],
+      [370, 'o', 'Zupełnie nowa sekwencja – świetny sposób na nietypowe ruchy.'],
+      [394, 'l', 'Dwa wielkie chwyty wyłączone – trzeba użyć tego, co zostało.'],
+      [530, 'o', 'Idealne, gdy problemy na Twojej ścianie rzadko się zmieniają.']] },
+    { v: 'iqAgfCx2Sqo', a: 545, b: 905, n: 'Projekt zawodniczy', tips: [
+      [545, 'i', 'Sesja „projekt zawodniczy”: trzy problemy, po 20 minut pracy na każdym.'],
+      [555, 'k', 'Potem tylko trzy próby na każdy – gospodaruj czasem.'],
+      [561, 'k', 'Wybierz trzy naprawdę trudne problemy albo poproś kogoś o wybór.'],
+      [576, 'l', '20 minut pracy nad problemem na przewieszeniu.'],
+      [597, 'k', 'Zaczynaj w połowie problemu, żeby znaleźć najlepszy sposób na ruch.'],
+      [625, 'o', 'Szukaj opcji – np. palce pod volume’em, choć nie ma tam chwytu.'],
+      [675, 'b', 'Ślepa uliczka? Czasem trzeba zrobić ruch trudniejszą metodą.'],
+      [714, 'k', 'Ćwiczysz pojedyncze ruchy i krótkie odcinki – więcej prób w tym samym czasie.'],
+      [759, 'i', 'Po 20 minutach kolejny problem; próby zostają na koniec.'],
+      [852, 'b', 'Brak przejścia – presja robi swoje.'],
+      [876, 'o', 'Uczy pracy pod presją i dobrego rozpracowania – przydaje się też w drogach.'],
+      [892, 'k', 'Znajdź najbardziej ekonomiczną betę i oswój się z presją.']] }],
+  how: ['Eliminacje: na znanych problemach wyłącz 1–2 chwyty i szukaj nowej sekwencji.', 'Projekt: trzy trudne problemy, po 20 minut pracy na odcinkach i pojedynczych ruchach.', 'Na koniec tylko trzy próby na problem – jak na zawodach.', 'Zapisuj, która beta okazała się najekonomiczniejsza.'],
+  err: ['Ciągłe próby od startu – za mało czasu na kluczowy ruch.', 'Upór przy jednej becie mimo ślepej uliczki.', 'Brak odpoczynku przed próbami „na zaliczenie”.'],
+  drill: ['Raz w tygodniu 30 minut eliminacji na starych problemach.', 'Co 2–3 tygodnie sesja „projekt zawodniczy”: 3 × 20 minut i po trzy próby.'],
+  next: 'W sesji projektowej robisz co najmniej jeden z trzech problemów w limicie trzech prób.' },
+
+{ id: 'zawody-styl', n: 'Styl zawodniczy na ścianie', en: 'competition style',
+  why: 'Problemy w stylu zawodów rzadko są bardzo siłowe. Wymagają obycia: zaufania do volume’ów, szybkiej decyzji i pełnego zaangażowania w wybraną metodę.',
+  clips: [
+    { v: '0xhmM933-f0', a: 314, b: 615, n: 'Decyzja i volume’y', tips: [
+      [323, 'i', 'Pierwszy ruch był niejasny – trzeba było kilku prób, żeby naprawdę się w niego zaangażować.'],
+      [339, 'k', 'Kilka opcji? Wybierz jedną i daj z siebie wszystko.'],
+      [375, 'i', 'Problemy zawodnicze rzadko są bardzo siłowe – liczy się styl i wyczucie.'],
+      [391, 'b', 'Silni wspinacze skałkowi często odpadają na nich z braku obycia.'],
+      [408, 'k', 'Oswajaj się ze stylem i próbuj problemów na wiele sposobów.'],
+      [438, 'k', 'Graj swoimi mocnymi stronami – np. ściskaniem i kompresją.'],
+      [489, 'k', 'Zaufaj volume’owi: postaw stopę dalej, a sama zjedzie na dobre miejsce.'],
+      [552, 'k', 'Przy dużych chwytach pytaj: która ręka i która część chwytu?'],
+      [614, 'o', 'Nie zawsze trzeba mieć gotowy plan – wejdź i eksperymentuj.']] },
+    { v: '0xhmM933-f0', a: 715, b: 800, n: 'Wnioski', tips: [
+      [734, 'k', 'Wspinasz się głównie w skałach? Zacznij ćwiczyć ten styl wcześniej.'],
+      [750, 'k', 'Stawianie stóp na volume’ach ćwicz regularnie, żeby mu zaufać.'],
+      [773, 'k', 'Od razu wybierz metodę i się zaangażuj.'],
+      [789, 'o', 'Klucz: dobrać metodę do siebie.']] }],
+  how: ['Na nowym problemie wybierz metodę szybko i zaangażuj się w nią w pełni.', 'Ćwicz stawianie stóp na volume’ach, aż zaczniesz im ufać.', 'Przy dużych chwytach planuj, którą ręką i którą częścią chwytu.', 'Graj swoimi mocnymi stronami, a słabe ćwicz na sesjach eliminacji.'],
+  err: ['Ostrożne, połowiczne próby.', 'Brak zaufania do volume’ów i tarcia.', 'Zbyt długie planowanie zamiast testowania.'],
+  drill: ['Sesja „zawody”: cztery problemy, po 5 minut na każdy, przerwy jak na zawodach.', 'Na każdym problemie przetestuj co najmniej dwie różne bety.'],
+  next: 'Na problemach w stylu zawodów szybko wybierasz metodę i rzadko odpadasz z braku zaangażowania.' },
+
+{ id: 'deska', n: 'Deska systemowa', en: 'Moonboard · Woodie',
+  why: 'Deska systemowa daje powtarzalne problemy na stałym kącie. To świetne narzędzie treningowe, o ile dobierzesz trudność i zaplanujesz sesję.',
+  clips: [
+    { v: 'EtQOMnrTMKA', a: 0, b: 420, n: 'Wprowadzenie do desek', ch: 1, tips: [
+      [0, 'i', 'Rozdział: wprowadzenie do wspinania na deskach.'],
+      [33, 'i', 'Rozdział: rodzaje desek systemowych.'],
+      [61, 'i', 'Rozdział: jak zacząć wspinanie na desce.'],
+      [70, 'l', 'Zadanie: zanotuj, od jakich problemów warto zacząć.'],
+      [131, 'i', 'Rozdział: wybór problemów i wycen.'],
+      [194, 'i', 'Rozdział: technika i ruch na desce.'],
+      [244, 'i', 'Rozdział: projektowanie i różnorodność.'],
+      [280, 'i', 'Rozdział: struktura sesji treningowej.'],
+      [290, 'l', 'Zadanie: porównaj tę strukturę z planem sesji w tej aplikacji.']] }],
+  how: ['Zaczynaj od problemów wyraźnie poniżej swojego maksimum – deska jest stroma i wymagająca.', 'Dbaj o różnorodność typów chwytów i ruchów.', 'Projektuj z głową: krótkie próby i pełne odpoczynki.', 'Zaplanuj sesję: rozgrzewka, blok jakościowy, na koniec łatwiejsze problemy na technikę.'],
+  err: ['Start od problemów na granicy możliwości.', 'Ciągle te same typy ruchów.', 'Za krótkie przerwy między próbami.'],
+  drill: ['Sesja: 15 minut rozgrzewki, 45 minut problemów z 3–4 minutami przerwy, 10 minut łatwych problemów na technikę.'],
+  next: 'Masz stałą listę problemów na desce i co tydzień dokładasz jeden nowy.' },
+
+{ id: 'skaly', n: 'Bouldering w skałach', en: 'outdoor bouldering',
+  why: 'W skałach dochodzi wybór rejonu, rozgrzewka, przygotowanie bloku, materace, tarcie oraz dbanie o skórę i o skałę.',
+  clips: [
+    { v: 'aKuDS3r_5l4', a: 53, b: 401, n: 'Rejon, rozgrzewka, przygotowanie', ch: 1, tips: [
+      [53, 'i', 'Rozdział: wybór rejonu.'],
+      [88, 'i', 'Rozdział: rozgrzewka.'],
+      [100, 'l', 'Zadanie: porównaj tę rozgrzewkę ze swoją rozgrzewką na ścianie.'],
+      [248, 'i', 'Rozdział: przygotowanie bloku.'],
+      [260, 'l', 'Patrz, co trzeba zrobić, zanim pierwszy raz wejdziesz na blok.']] },
+    { v: 'aKuDS3r_5l4', a: 401, b: 1110, n: 'Buty, materace, tarcie', ch: 1, tips: [
+      [401, 'i', 'Rozdział: buty wspinaczkowe.'],
+      [506, 'i', 'Rozdział: ustawienie materaca.'],
+      [542, 'i', 'Rozdział: magnezja na butach i stopniach.'],
+      [571, 'i', 'Rozdział: problem „Pick 4”.'],
+      [665, 'i', 'Rozdział: dbanie o skałę – szczotkowanie chwytów.'],
+      [684, 'i', 'Rozdział: przewieszony problem – ustawienie materacy.'],
+      [810, 'i', 'Rozdział: problem „Pock 5”.'],
+      [891, 'i', 'Rozdział: dbanie o skórę.'],
+      [978, 'i', 'Rozdział: szybka rozgrzewka bioder.'],
+      [1046, 'k', 'Rozdział: stawianie stóp i tarcie.']] },
+    { v: 'aKuDS3r_5l4', a: 1110, b: 1511, n: 'Projekt „The Sheep”', ch: 1, tips: [
+      [1110, 'i', 'Rozdział: projekt Toma – „The Sheep”.'],
+      [1125, 'l', 'Zadanie: obserwuj, co zmienia się między kolejnymi próbami.']] }],
+  how: ['Wybierz rejon i problemy pod swój poziom; zacznij od rozgrzewki na łatwych blokach.', 'Przed wejściem wyczyść chwyty szczotką i ustaw materace pod realne miejsce upadku.', 'Na skalnym tarciu stawiaj stopę precyzyjnie, z czystą podeszwą; na obłościach pięta nisko.', 'Dbaj o skórę i o skałę – po sesji wyczyść chwyty z magnezji.'],
+  err: ['Brak rozgrzewki – zimne palce na ostrych chwytach.', 'Materac ustawiony pod start, a nie pod realne miejsce upadku.', 'Brudne podeszwy na tarciu.'],
+  drill: ['Przed każdą próbą: minuta czytania i plan lądowania.', 'Pierwsze 20 minut w skałach: łatwe bloki tylko na technikę stóp.'],
+  next: 'W skałach przygotowanie bloku i asekurację planujesz tak samo uważnie jak sekwencję.' },
+
+{ id: 'drogi-qa', n: 'Drogi: odpoczynki, PE i onsight', en: 'route climbing Q&A',
+  why: 'Sesja pytań i odpowiedzi o drogach: jak odpoczywać, jak trenować wytrzymałość siłową, co ogranicza postęp i jak lepiej wspinać się onsight.',
+  clips: [
+    { v: 'l4n57NNOJoY', a: 134, b: 389, n: 'Odpoczynki', ch: 1, tips: [
+      [134, 'i', 'Rozdział: odpoczywanie na drogach.'],
+      [150, 'l', 'Zadanie: zanotuj jedną zasadę i sprawdź ją na najbliższej drodze.']] },
+    { v: 'l4n57NNOJoY', a: 389, b: 684, n: 'Wytrzymałość siłowa i ograniczenia', ch: 1, tips: [
+      [389, 'i', 'Rozdział: trening wytrzymałości siłowej (PE).'],
+      [400, 'l', 'Zadanie: zapisz proponowaną strukturę treningu i porównaj ją ze swoją.'],
+      [527, 'i', 'Rozdział: czynniki ograniczające.'],
+      [540, 'l', 'Zadanie: nazwij, co najczęściej Cię zatrzymuje – siła, pompa, technika czy głowa.']] },
+    { v: 'l4n57NNOJoY', a: 684, b: 900, n: 'Onsight i głowa', ch: 1, tips: [
+      [684, 'i', 'Rozdział: lepsze wspinanie onsight.'],
+      [700, 'l', 'Zadanie: przed następnym onsightem zaplanuj z dołu odpoczynki i kluczowe miejsca.'],
+      [806, 'i', 'Rozdział: psychika i podsumowanie.']] }],
+  how: ['Planuj odpoczynki z dołu i testuj różne pozycje (zobacz „Odpoczynki na drodze”).', 'Wytrzymałość siłową trenuj blokami: krótkie, intensywne obwody z niepełnym odpoczynkiem.', 'Przed onsightem przeczytaj drogę: odpoczynki, kluczowe miejsca, wpinki.', 'Pracuj nad głową: oddech, decyzja i zaangażowanie w ruch.'],
+  err: ['Brak planu odpoczynków na drodze.', 'Trening wyłącznie na objętość, bez intensywnych bloków.', 'Onsight bez czytania drogi z dołu.'],
+  drill: ['Blok PE na 4–6 tygodni: raz w tygodniu 4 × 4 – cztery problemy lub krótkie drogi pod rząd, cztery serie, krótkie przerwy.', 'Przed każdą nową drogą: 2 minuty czytania i plan odpoczynków.'],
+  next: 'Przed każdą nową drogą masz plan odpoczynków, a po drodze wiesz, co Cię ograniczyło.' },
+
+{ id: 'rysy', n: 'Rysy', en: 'crack climbing',
+  why: 'Wspinanie w rysach ma własną technikę: klinowanie dłoni, pięści i stóp. Część umiejętności i siły zbudujesz bez dostępu do rysy.',
+  clips: [
+    { v: '6XhyKPseZ0g', a: 260, b: 700, n: 'Blokowanie i ćwiczenia', ch: 1, tips: [
+      [260, 'i', 'Rozdział: blokowanie w rysie (lockdown).'],
+      [270, 'l', 'Patrz, jak dłoń i stopa klinują się w rysie.'],
+      [506, 'i', 'Rozdział: odpoczynek w rysie.'],
+      [595, 'i', 'Rozdział: ćwiczenia na ścianie.']] },
+    { v: 'B3xHMkcOAVc', a: 0, b: 433, n: 'Trening bez rysy', ch: 1, tips: [
+      [0, 'i', 'Rozdział: klinowanie dłoni na podłodze.'],
+      [176, 'i', 'Rozdział: progresja obciążenia i technika wykonania.'],
+      [270, 'i', 'Rozdział: siła ramion na wyciągu.']] },
+    { v: 'B3xHMkcOAVc', a: 433, b: 760, n: 'Przedramię i bark', ch: 1, tips: [
+      [433, 'i', 'Rozdział: trening mięśnia ramienno-promieniowego.'],
+      [510, 'i', 'Rozdział: głęboka blokada i ustawienie barku.'],
+      [639, 'i', 'Rozdział: wskazówki do treningu siły.']] }],
+  how: ['Klinowania dłoni, pięści i stopy ucz się najpierw na łatwych rysach.', 'Ćwicz poza rysą: klinowanie dłoni na podłodze i ćwiczenia siłowe z filmu.', 'Pilnuj techniki wykonania i stopniowej progresji obciążenia – stawy i skóra potrzebują czasu.', 'Odpoczywaj w rysie, przenosząc ciężar na zaklinowane stopy.'],
+  err: ['Za szybka progresja obciążenia.', 'Klinowanie na siłę zamiast ustawienia dłoni i stopy.', 'Pomijanie odpoczynków w rysie.'],
+  drill: ['Dwa razy w tygodniu 10–15 minut ćwiczeń bez rysy z filmu, ze stopniową progresją.', 'W skałach: łatwe rysy tylko na technikę klinowania.'],
+  next: 'Na łatwej rysie klinujesz dłonie i stopy pewnie i potrafisz w niej odpocząć.' },
+
+{ id: 'cla', n: 'Jak uczyć się techniki (CLA)', en: 'constraints-led approach',
+  why: 'Zamiast powtarzać jeden „idealny” ruch, zmieniasz warunki zadania i pozwalasz ciału samemu znaleźć rozwiązanie. Tak uczysz się szybciej i trwalej.',
+  clips: [
+    { v: 'FvjEmQ6OcBg', a: 0, b: 415, n: 'Zmienność i samoorganizacja', ch: 1, tips: [
+      [0, 'i', 'Rozdział: historia badań nad uczeniem się ruchu.'],
+      [186, 'i', 'Rozdział: dlaczego zmienność ma znaczenie.'],
+      [195, 'k', 'Zmienność: ten sam cel w różnych warunkach uczy lepiej niż powtarzanie jednego ruchu.'],
+      [274, 'i', 'Rozdział: sprzężenie percepcji i działania.'],
+      [302, 'i', 'Rozdział: korzyści samoorganizacji.'],
+      [367, 'i', 'Rozdział: po co zorganizowana praktyka – podejście oparte na ograniczeniach (CLA).']] },
+    { v: 'FvjEmQ6OcBg', a: 415, b: 876, n: 'Ograniczenia i afordancje', ch: 1, tips: [
+      [415, 'i', 'Rozdział: ograniczenia.'],
+      [425, 'k', 'Ograniczenie to reguła zadania, np. jeden stopień na ruch, która wymusza szukanie nowego ruchu.'],
+      [555, 'i', 'Rozdział: afordancje.'],
+      [565, 'k', 'Afordancja to możliwość ruchu, którą podsuwa chwyt albo stopień – uczysz się ją dostrzegać.'],
+      [670, 'i', 'Rozdział: wzmacnianie błędu.'],
+      [680, 'k', 'Celowo przesadzony błąd pomaga wyraźniej poczuć poprawny ruch.'],
+      [715, 'i', 'Rozdział: tworzenie afordancji.']] },
+    { v: 'FvjEmQ6OcBg', a: 876, b: 1449, n: 'Sesje techniczne', ch: 1, tips: [
+      [876, 'i', 'Rozdział: sesje techniczne, część 1.'],
+      [1044, 'i', 'Rozdział: „Za silny?”.'],
+      [1054, 'l', 'Zadanie: zastanów się, w których ruchach nadrabiasz siłą braki techniki.'],
+      [1280, 'i', 'Rozdział: sesje techniczne, część 2.'],
+      [1380, 'i', 'Rozdział: największa korzyść.']] }],
+  how: ['Zamiast powtarzać „idealny ruch”, zmieniaj warunki zadania, czyli ograniczenia.', 'Przykłady ograniczeń: jeden stopień na ruch, bez wybranego chwytu, ciche stopy, limit czasu.', 'Szukaj na ścianie nowych możliwości ruchu i testuj kilka bet.', 'Zmienność ponad powtarzalność: ten sam cel w różnych warunkach.'],
+  err: ['Wyłącznie powtarzanie jednej sekwencji.', 'Ograniczenia tak trudne, że ruch staje się niemożliwy.', 'Brak refleksji po próbach.'],
+  drill: ['Sesja z ograniczeniami: trzy ograniczenia po 15 minut na łatwych problemach.', 'Na każdym problemie wymyśl dwie różne bety.'],
+  next: 'Samodzielnie projektujesz ćwiczenie z ograniczeniem dla techniki, która Cię ogranicza.' },
+
+{ id: 'sesja-dynamiczna', n: 'Sesja dynamiczna: analiza prób', en: 'dynamic climbing session',
+  why: 'Zapis całej sesji na dynamicznych problemach. Oglądaj go jak trener: co zmienia się między próbami i co decyduje o przejściu.',
+  clips: [
+    { v: 'j8jIz31-xJE', a: 0, b: 339, n: 'Pierwsze próby i analiza', ch: 1, tips: [
+      [0, 'i', 'Rozdział: początek sesji.'],
+      [36, 'i', 'Rozdział: pierwsza próba.'],
+      [50, 'l', 'Zadanie: oceń zaangażowanie w ruch i to, gdzie lecą biodra.'],
+      [120, 'i', 'Rozdział: analiza techniki.'],
+      [130, 'l', 'Zadanie: zatrzymaj film i nazwij jedną rzecz, która zmienia się w kolejnej próbie.'],
+      [223, 'i', 'Rozdział: fioletowy problem.']] },
+    { v: 'j8jIz31-xJE', a: 339, b: 960, n: 'Kolejne problemy i głowa', ch: 1, tips: [
+      [339, 'i', 'Rozdział: drugi problem.'],
+      [473, 'i', 'Rozdział: problem na volume’ach.'],
+      [485, 'l', 'Zadanie: patrz na zaufanie do stóp na volume’ach.'],
+      [595, 'i', 'Rozdział: zacięta walka.'],
+      [743, 'i', 'Rozdział: ostatni zryw psychiczny.'],
+      [907, 'i', 'Rozdział: podsumowanie sesji.']] }],
+  how: ['Oglądaj z pauzą: przed każdą próbą przewiduj, co się stanie.', 'Porównuj kolejne próby: moment wybicia, tor bioder, wzrok.', 'Notuj zmiany, które dały przejście.', 'Przenieś jedną obserwację na swoją najbliższą sesję.'],
+  err: ['Oglądanie dla rozrywki, bez pytań.', 'Skupianie się wyłącznie na rękach.'],
+  drill: ['Po obejrzeniu: trzy próby na podobnym problemie z jedną wybraną zmianą.'],
+  next: 'Na swoich nagraniach samodzielnie wskazujesz, co zmienić w kolejnej próbie.' }
+];
+
+// Plan etapami: orientacyjnie 2–3 sesje w tygodniu.
+const PLAN = [
+  { w: 'Tydz. 1–2', f: 'Stopy: precyzja i zaufanie do gumy', t: ['punkt-mocy', 'krawedz-tarcie', 'ciche-stopy'], m: ['praktyka-celowa'] },
+  { w: 'Tydz. 3–4', f: 'Ciężar na nogach', t: ['ciezar-na-nogach', 'stopy-przed-rekami', 'zmiana-nog'] },
+  { w: 'Tydz. 5–6', f: 'Biodra i równowaga', t: ['rock-over', 'flagowanie'] },
+  { w: 'Tydz. 7–8', f: 'Skręt i trudniejsze chwyty', t: ['skret-drop-knee', 'gaston'] },
+  { w: 'Tydz. 9', f: 'Głowa: dokładność i czytanie', t: ['dokladne-chwytanie', 'czytanie-drogi'], m: ['flash'] },
+  { w: 'Tydz. 10–11', f: 'Stopy na przewieszeniu', t: ['krawedzie-buta', 'napiecie-stopy'] },
+  { w: 'Tydz. 12–13', f: 'Haki', t: ['hak-pieta', 'hak-palcami'] },
+  { w: 'Tydz. 14–15', f: 'Zasady ruchu', t: ['kierunek-obciazenia', 'trojkat-podparcia'], m: ['cla'] },
+  { w: 'Tydz. 16–17', f: 'Pęd i planowanie końca ruchu', t: ['pozycja-koncowa', 'deadpoint'], m: ['eliminacje-projekt'] },
+  { w: 'Tydz. 18', f: 'Kliny i pięty', t: ['pieta-palce', 'wbicie-piety'] },
+  { w: 'Tydz. 19–20', f: 'Dynamika', t: ['dyno', 'pogo'], m: ['sesja-dynamiczna'] },
+  { w: 'Tydz. 21–22', f: 'Koordynacja i haki łączone', t: ['rower', 'zlozona-dynamika'], m: ['zawody-styl'] },
+  { w: 'Tydz. 23–24', f: 'Drogi: ekonomia ruchu', t: ['twist-lock', 'kneebar'], m: ['deska'] },
+  { w: 'Tydz. 25–26', f: 'Drogi: odpoczynki i tempo', t: ['odpoczynki', 'tempo'], m: ['drogi-qa'] },
+  { w: 'W razie potrzeby', f: 'Gdy wspinasz się w skałach lub w rysach', t: [], m: ['skaly', 'rysy'] }
+];

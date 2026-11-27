@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technika wspinaczkowa · ścieżka z nagraniami</title>
+<meta name="description" content="30 technik wspinaczkowych i 10 modułów treningowych z fragmentami filmów Lattice Training i podpowiedziami zsynchronizowanymi z obrazem.">
+<meta name="theme-color" content="#d9480f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23d9480f%27/%3E%3Cpath d=%27M10 50 27 16l9 17 6-8 12 25z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: trener przy ścianie – krótko, konkretnie, po polsku.
+   IDEA: odprawa wideo – fragment filmu, oś czasu ze znacznikami, podpowiedź pod obrazem, karta ćwiczeń.
+   COLOUR and TYPE: kreda i grafit, akcent pomarańczowy; Barlow Condensed + Barlow.
+   LAYOUT: spis technik po lewej (na telefonie zwijany), odtwarzacz i karta techniki w głównej kolumnie. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#15171a);--ink:light-dark(#17191c,#eceef1);--mute:light-dark(#5b6169,#a3aab3);
+  --line:light-dark(#e3e0d9,#2c3036);--panel:light-dark(#fff,#1d2024);--soft:light-dark(#eeece7,#23272c);
+  --acc:light-dark(#d9480f,#ff8a4c);--ok:light-dark(#2b8a3e,#51cf66);--bad:light-dark(#c92a2a,#ff6b6b);--look:light-dark(#5f3dc4,#b197fc)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:.92em}
+.muted{color:var(--mute)}.small{font-size:14px}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--panel);border-right:1px solid var(--line);padding:20px 12px 40px}
+.brand{display:block;padding:0 10px 2px;font:700 24px/1.05 "Barlow Condensed",Inter,sans-serif;text-decoration:none}
+.brand span{color:var(--acc)}
+.prog{padding:6px 10px 14px;color:var(--mute);font-size:14px}
+.pbar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.toc>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;border-radius:12px;border:1px solid var(--line);font-weight:600;background:var(--bg)}
+.toc>summary::-webkit-details-marker{display:none}
+.toc>summary::after{content:"▾";color:var(--mute)}.toc[open]>summary::after{content:"▴"}
+.nav{display:flex;flex-direction:column;gap:1px}
+.nav h4{margin:18px 10px 6px;font:600 12.5px/1.25 Barlow,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.nav a{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 10px;border-radius:10px;text-decoration:none;font-size:15.5px;line-height:1.25}
+.nav a:hover{background:var(--soft)}
+.nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.nav a.top{font-weight:600}
+.nav a.top+a.top,.nav .gap{margin-top:12px}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--mute)}
+.dot.s1{border-color:var(--acc);background:linear-gradient(90deg,var(--acc) 50%,transparent 50%)}
+.dot.s2{border-color:var(--ok);background:var(--ok)}
+.nav a[aria-current=page] .dot.s0{border-color:var(--bg)}
+main{padding:clamp(18px,3vw,40px) max(3.5vw,16px) 64px;max-width:1120px;width:100%}
+.banner{padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--acc) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line));margin-bottom:20px;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px Barlow,Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn[aria-pressed=true]{background:var(--soft);border-color:var(--mute)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.small{min-height:38px;font-size:14px}
+.btn:focus-visible,.tabs button:focus-visible,.row:focus-visible,.nav a:focus-visible,.tchip:focus-visible,.status button:focus-visible,.bar:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* plan */
+.hero{padding:6px 0 4px}
+.eyebrow{margin:0 0 10px;font-weight:600;color:var(--acc);font-size:14px;letter-spacing:.04em}
+.hero h1{font-size:clamp(38px,5.4vw,64px)}
+.hero>p:not(.eyebrow){font-size:18px;color:var(--mute);max-width:66ch;margin:14px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 6px}
+.stat{padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);color:var(--mute);font-size:14px}
+.stat b{display:block;color:var(--ink);font:700 34px/1 "Barlow Condensed",Inter,sans-serif;margin-bottom:4px}
+.sec{margin-top:38px}
+.sec>h2{font-size:30px;margin-bottom:12px}
+.steps{margin:0;padding-left:22px;max-width:75ch}.steps li{margin:8px 0}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lvl{padding:16px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.lvl h3{font-size:24px;margin:10px 0 6px}.lvl p{margin:0 0 8px}
+.lvh{display:flex;justify-content:space-between;align-items:center}
+.lv{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;font-size:14px}
+.lv.l1{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.lv.l2{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
+.lv.l3{background:color-mix(in srgb,var(--look) 17%,transparent);color:var(--look)}
+.lv.lm{background:var(--soft);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tchip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;background:var(--bg);font-size:15px;line-height:1.2}
+.tchip:hover{border-color:var(--mute)}
+.tchip.mod{border-style:dashed}
+.sessions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sess{padding:16px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.sess h3{font-size:22px}.sess .muted{margin:2px 0 8px}
+.sess ul{margin:0;padding-left:20px}.sess li{margin:6px 0}
+.stages{display:flex;flex-direction:column;gap:10px}
+.stg{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.stg .w{font:700 21px/1.1 "Barlow Condensed",Inter,sans-serif;color:var(--acc)}
+.stg .chips{margin-top:8px}
+.reset{margin-top:30px}
+/* technika */
+.kicker{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;color:var(--mute);font-size:14px;font-weight:600}
+#vItem h1{font-size:clamp(34px,4.6vw,54px)}
+.en{color:var(--mute);margin:6px 0 0;font-style:italic}
+.lead{font-size:18px;max-width:72ch;margin:14px 0 16px}
+.status{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 22px;background:var(--panel)}
+.status button{min-height:44px;padding:0 16px;border:0;border-right:1px solid var(--line);background:none;color:var(--ink);font:600 15px Barlow,Inter,sans-serif;cursor:pointer}
+.status button:last-child{border-right:0}
+.status button[aria-pressed=true]{background:var(--soft)}
+.status button[data-s="1"][aria-pressed=true]{background:var(--acc);color:#fff}
+.status button[data-s="2"][aria-pressed=true]{background:var(--ok);color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:48px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font:600 15px/1.2 Barlow,Inter,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.tabs button small{font-weight:500;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button[aria-pressed=true] small{color:inherit;opacity:.75}
+.stage{position:relative;aspect-ratio:16/9;border-radius:16px 16px 0 0;overflow:hidden;background:#0c0d0f;box-shadow:0 0 0 1px var(--line)}
+.stage iframe,#player{position:absolute;inset:0;width:100%;height:100%;border:0}
+.capbar{min-height:66px;padding:10px 14px;border-radius:0 0 16px 16px;background:#16181b;display:flex;align-items:center}
+.tip{display:flex;gap:10px;align-items:flex-start;color:#fff;font-size:19px;line-height:1.3;transition:opacity .25s,transform .25s}
+.tip.off{display:none}
+.idle{color:#9aa1aa;font-size:15px}
+.chip{flex:none;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:600;margin-top:2px;background:#6c757d;color:#fff}
+.chip.ok{background:#2b8a3e}.chip.bad{background:#c92a2a}.chip.key{background:#d9480f}.chip.look{background:#5f3dc4}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#e9ecef;padding:20px;background:#0c0d0f}
+.fallback a{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:12px 18px;border-radius:12px;background:#d9480f;color:#fff;text-decoration:none;font-weight:600}
+.bar{position:relative;height:34px;margin-top:12px;border-radius:10px;background:var(--soft);cursor:pointer}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.bar .mk{position:absolute;top:6px;width:4px;height:22px;border-radius:2px;background:var(--mute);transform:translateX(-2px)}
+.bar .mk.ok{background:var(--ok)}.bar .mk.bad{background:var(--bad)}.bar .mk.key{background:var(--acc)}.bar .mk.look{background:var(--look)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.time{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.srcline{font-size:14px;color:var(--mute);margin:10px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px;margin-top:26px}
+.grid h2,.cards h3{font-size:26px;margin-bottom:10px}
+.list{display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:16px/1.35 Barlow,Inter,sans-serif;cursor:pointer}
+.row .t{font-variant-numeric:tabular-nums;font-weight:600;color:var(--acc)}
+.row small{display:block;color:var(--mute);font-size:13px;font-weight:600;margin-bottom:2px}
+.row[aria-current=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.chnote{font-size:14px;color:var(--mute);margin:10px 0 0}
+.how{margin:0;padding:14px 18px 14px 38px;border-radius:12px;background:var(--soft)}
+.how li{margin:8px 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.card{padding:16px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.cards .card h3{font-size:23px}
+.card ul{margin:0;padding-left:20px}.card li{margin:6px 0}.card p{margin:0}
+.card.err h3{color:var(--bad)}
+.card.goal{background:color-mix(in srgb,var(--ok) 10%,var(--panel));border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.card.goal h3{color:var(--ok)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);text-decoration:none;font-weight:600}
+.pager a small{color:var(--mute);font-weight:500;font-size:13px}
+.pager a.nx{text-align:right;grid-column:2}
+/* źródła */
+#vSrc h1{font-size:clamp(34px,4.6vw,52px)}
+.srclist{padding-left:24px}.srclist li{margin:12px 0}
+.srclist>li>a{font-weight:600}
+.plain{padding-left:20px;max-width:80ch}.plain li{margin:8px 0}
+@media (max-width:1180px){.levels,.sessions{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:980px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 12px}
+  .cards{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:981px){.toc>summary{display:none}}
+@media (max-width:760px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .tip{font-size:16px}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .stg{grid-template-columns:minmax(0,1fr);gap:4px}
+  .time{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="#plan">Technika <span>wspinaczkowa</span></a>
+    <div class="prog"><span id="progTxt"></span><div class="pbar"><i id="progBar"></i></div></div>
+    <details class="toc" id="toc"><summary id="tocSum">Spis technik</summary><nav class="nav" id="nav" aria-label="Techniki i moduły"></nav></details>
+  </aside>
+  <main>
+    <div class="banner" id="fileBanner" hidden>Ten plik jest otwarty prosto z dysku, a YouTube może wtedy nie odtworzyć fragmentów. Uruchom w jego folderze <code>python3 -m http.server</code> i otwórz <code>http://localhost:8000/</code> (albo wrzuć plik na dowolny hosting). Linki „Otwórz na YouTube” działają zawsze.</div>
+
+    <section id="vPlan"></section>
+
+    <section id="vItem" hidden>
+      <div class="kicker" id="iKick"></div>
+      <h1 id="iName"></h1>
+      <p class="en" id="iEn"></p>
+      <p class="lead" id="iWhy"></p>
+      <div class="status" id="status" role="group" aria-label="Twój postęp">
+        <button type="button" data-s="0">Nie zaczęte</button><button type="button" data-s="1">Ćwiczę</button><button type="button" data-s="2">Opanowane</button>
+      </div>
+      <div class="tabs" id="clipTabs" aria-label="Fragmenty"></div>
+      <div class="stage" id="stage">
+        <div id="player"></div>
+        <div class="fallback" id="fallback" hidden><div><div>Odtwarzacz YouTube nie wczytał się w tym miejscu.</div><a id="fbLink" href="#" target="_blank" rel="noopener">Otwórz fragment na YouTube</a></div></div>
+      </div>
+      <div class="capbar" aria-live="polite"><div class="tip off" id="tip"><span class="chip" id="tipChip"></span><span id="tipTxt"></span></div><div class="idle" id="tipIdle">Podpowiedzi pojawią się tutaj w trakcie odtwarzania.</div></div>
+      <div class="bar" id="bar" role="slider" aria-label="Pozycja we fragmencie" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="fill" id="fill"></div></div>
+      <div class="ctrl">
+        <button type="button" class="btn" id="bPlay">Odtwórz</button>
+        <button type="button" class="btn" id="bBack" aria-label="Cofnij 3 sekundy">−3 s</button>
+        <button type="button" class="btn" data-rate="0.5">0,5×</button><button type="button" class="btn" data-rate="0.75">0,75×</button><button type="button" class="btn" data-rate="1" aria-pressed="true">1×</button>
+        <button type="button" class="btn" id="bLoop" aria-pressed="true">Zapętl</button>
+        <span class="time" id="time"></span>
+      </div>
+      <p class="srcline"><span id="srcName"></span> · <a id="ytLink" href="#" target="_blank" rel="noopener">Otwórz na YouTube</a></p>
+      <div class="grid">
+        <section><h2>Oś podpowiedzi</h2><div class="list" id="list"></div><p class="chnote" id="chNote" hidden>Ten film nie ma transkrypcji, więc podpowiedzi oznaczają rozdziały filmu i zadania do obserwacji.</p></section>
+        <section><h2 id="howH">Jak to zrobić</h2><ol class="how" id="how"></ol></section>
+      </div>
+      <div class="cards">
+        <section class="card err"><h3>Typowe błędy</h3><ul id="err"></ul></section>
+        <section class="card"><h3>Ćwiczenia</h3><ul id="drill"></ul></section>
+        <section class="card goal"><h3 id="nextH">Kiedy dalej</h3><p id="nextTxt"></p></section>
+      </div>
+      <nav class="pager" aria-label="Sąsiednie pozycje"><a id="prevLink" href="#"></a><a class="nx" id="nextLink" href="#"></a></nav>
+    </section>
+
+    <section id="vSrc" hidden></section>
+  </main>
+</div>
+<script>
+/*__DATA__*/
+</script>
+<script>
+(() => {
+  'use strict';
+  const KEY = 'wspinaczka-technika-v1';
+  const KN = { i: ['info', 'Kontekst'], k: ['key', 'Klucz'], o: ['ok', 'Dobrze'], b: ['bad', 'Błąd'], l: ['look', 'Patrz'] };
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const yt = (v, t) => `https://www.youtube.com/watch?v=${v}&t=${Math.max(0, Math.floor(t))}s`;
+
+  T.forEach(x => { x.kind = 't'; });
+  M.forEach(x => { x.kind = 'm'; });
+  const ALL = [...T, ...M];
+  const BY = Object.fromEntries(ALL.map(x => [x.id, x]));
+  const href = x => `#${x.kind}/${x.id}`;
+
+  let prog = {};
+  try { prog = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { prog = {}; }
+  const st = id => prog[id] || 0;
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(prog)); } catch (e) { /* bez zapisu */ } };
+
+  const mq = matchMedia('(min-width: 981px)');
+  const syncToc = () => { $('#toc').open = mq.matches; };
+  if (mq.addEventListener) mq.addEventListener('change', syncToc); else mq.addListener(syncToc);
+
+  /* ---------- spis ---------- */
+  function renderNav() {
+    const done = T.filter(x => st(x.id) === 2).length, doing = T.filter(x => st(x.id) === 1).length;
+    $('#progTxt').textContent = `Opanowane ${done} z ${T.length}` + (doing ? ` · ćwiczę ${doing}` : '');
+    $('#progBar').style.width = (done / T.length * 100) + '%';
+    $('#tocSum').textContent = `Spis technik · ${done}/${T.length}`;
+    const link = x => `<a href="${href(x)}" data-r="${x.kind}/${x.id}"><span class="dot s${st(x.id)}" aria-label="${['nie zaczęte', 'ćwiczę', 'opanowane'][st(x.id)]}"></span>${esc(x.n)}</a>`;
+    let h = `<a class="top" href="#plan" data-r="plan">Plan progresji</a>`;
+    LEVELS.forEach(L => {
+      const items = T.filter(x => x.lv === L.id), d = items.filter(x => st(x.id) === 2).length;
+      h += `<h4><span>${esc(L.short)} · ${esc(L.name)}</span><span>${d}/${items.length}</span></h4>` + items.map(link).join('');
+    });
+    h += `<h4><span>Moduły treningowe</span><span>${M.filter(x => st(x.id) === 2).length}/${M.length}</span></h4>` + M.map(link).join('');
+    h += `<a class="top gap" href="#zrodla" data-r="zrodla">Źródła i uwagi</a>`;
+    $('#nav').innerHTML = h;
+    markNav();
+  }
+  function markNav() {
+    const p = (location.hash.slice(1) || 'plan').split('/');
+    const key = (p[0] === 't' || p[0] === 'm') ? p[0] + '/' + p[1] : p[0];
+    let cur = null;
+    $$('#nav a').forEach(a => { if (a.dataset.r === key) { a.setAttribute('aria-current', 'page'); cur = a; } else a.removeAttribute('aria-current'); });
+    if (cur && mq.matches) cur.scrollIntoView({ block: 'nearest' });
+  }
+
+  /* ---------- widoki ---------- */
+  function showView(v) {
+    $('#vPlan').hidden = v !== 'plan'; $('#vItem').hidden = v !== 'item'; $('#vSrc').hidden = v !== 'src';
+    if (v !== 'item') {
+      pause(); item = null; clip = null;
+      document.title = v === 'src' ? 'Źródła · Technika wspinaczkowa' : 'Technika wspinaczkowa · ścieżka z nagraniami';
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function renderPlan() {
+    const done = T.filter(x => st(x.id) === 2).length, doing = T.filter(x => st(x.id) === 1).length;
+    const mDone = M.filter(x => st(x.id) === 2).length;
+    const nx = T.find(x => st(x.id) === 1) || T.find(x => st(x.id) === 0) || M.find(x => st(x.id) !== 2);
+    const chip = id => { const x = BY[id]; return `<a class="tchip${x.kind === 'm' ? ' mod' : ''}" href="${href(x)}"><span class="dot s${st(id)}"></span>${esc(x.n)}</a>`; };
+    let h = `<header class="hero"><p class="eyebrow">Na podstawie playlisty Lattice Training „Improve Climbing Technique”</p>
+      <h1>Technika wspinaczkowa: ścieżka z nagraniami</h1>
+      <p>${T.length} technik w trzech poziomach i ${M.length} modułów treningowych. Każda pozycja ma oryginalne fragmenty filmów z podpowiedziami, które pojawiają się pod obrazem dokładnie wtedy, gdy dzieje się to, co opisują.</p>
+      <div class="cta">${nx ? `<a class="btn primary" href="${href(nx)}">${done + doing ? 'Kontynuuj' : 'Zacznij'}: ${esc(nx.n)}</a>` : '<span class="btn">Wszystko opanowane – gratulacje!</span>'}<a class="btn" href="#zrodla">Źródła i uwagi</a></div></header>`;
+    h += `<div class="stats"><div class="stat"><b>${done}/${T.length}</b>technik opanowanych</div><div class="stat"><b>${doing}</b>technik w trakcie ćwiczenia</div><div class="stat"><b>${mDone}/${M.length}</b>modułów zaliczonych</div></div>`;
+    h += `<section class="sec"><h2>Jak korzystać</h2><ol class="steps">
+      <li>Wybierz technikę ze spisu albo kliknij „${done + doing ? 'Kontynuuj' : 'Zacznij'}”. Kolejność w spisie to zalecana ścieżka.</li>
+      <li>Obejrzyj fragment. Podpowiedzi pojawiają się pod obrazem; kliknięcie w podpowiedź albo w oś przenosi do danego momentu. Szybki ruch zwolnij do 0,5×.</li>
+      <li>Przećwicz na ścianie to, co jest w „Jak to zrobić” i „Ćwiczenia”, a potem sprawdź się kryterium „Kiedy dalej”.</li>
+      <li>Zaznacz postęp: „Ćwiczę”, a potem „Opanowane”. Postęp zapisuje się w tej przeglądarce.</li></ol></section>`;
+    h += `<section class="sec"><h2>Poziomy</h2><div class="levels">` + LEVELS.map(L => {
+      const it = T.filter(x => x.lv === L.id), d = it.filter(x => st(x.id) === 2).length;
+      return `<article class="lvl"><div class="lvh"><span class="lv l${L.id}">${esc(L.short)}</span><span class="muted small">${d}/${it.length} opanowanych</span></div><h3>${esc(L.name)}</h3><p>${esc(L.d)}</p><p class="muted small">${esc(L.grade)}</p><div class="pbar"><i style="width:${d / it.length * 100}%"></i></div><div class="chips">${it.map(x => chip(x.id)).join('')}</div></article>`;
+    }).join('') + `</div></section>`;
+    h += `<section class="sec"><h2>Tydzień treningowy</h2><div class="sessions">
+      <article class="sess"><h3>A · Sesja techniczna</h3><p class="muted small">60–90 min, 1–2 razy w tygodniu</p><ul>
+        <li>Rozgrzewka 15 min: ciche i lepkie stopy na łatwych drogach.</li>
+        <li>Fragment z podpowiedziami: 5 min przy ścianie.</li>
+        <li>Blok techniki 25–30 min: ćwiczenia z karty, na problemach 2–3 stopnie poniżej maksimum.</li>
+        <li>Zastosowanie 20 min: 4–6 problemów, w których technika jest potrzebna; nagraj 1–2 próby.</li>
+        <li>Na koniec jedna notatka: co działa, co poprawić.</li></ul></article>
+      <article class="sess"><h3>B · Sesja taktyczna</h3><p class="muted small">1 raz w tygodniu</p><ul>
+        <li>Flash, eliminacje albo projekt zawodniczy (moduły).</li>
+        <li>W rozgrzewce technika z bieżącego etapu.</li>
+        <li>Ostatnie 10 min: łatwe problemy z jednym celem technicznym.</li></ul></article>
+      <article class="sess"><h3>C · Drogi, deska albo skały</h3><p class="muted small">opcjonalnie</p><ul>
+        <li>Drogi: tempo, odpoczynki, twist lock.</li>
+        <li>Deska systemowa: problemy z planem i pełnymi przerwami.</li>
+        <li>Skały: przygotowanie bloku, tarcie, dbanie o skórę.</li></ul></article></div>
+      <p class="muted">Przejdź do kolejnej techniki, gdy spełniasz kryterium „Kiedy dalej” – zwykle po 2–3 sesjach. Na kolejny poziom, gdy opanujesz ok. 80% technik poziomu.</p></section>`;
+    h += `<section class="sec"><h2>Plan etapami</h2><p class="muted">Orientacyjnie, przy 2–3 sesjach w tygodniu. Tempo dopasuj do siebie – liczy się kryterium, nie kalendarz. Moduły mają przerywaną ramkę.</p><div class="stages">` +
+      PLAN.map(p => `<div class="stg"><div class="w">${esc(p.w)}</div><div><b>${esc(p.f)}</b><div class="chips">${p.t.map(chip).join('')}${(p.m || []).map(chip).join('')}</div></div></div>`).join('') + `</div></section>`;
+    h += `<p class="reset"><button type="button" class="btn small" id="resetBtn">Wyczyść zapisany postęp</button></p>`;
+    $('#vPlan').innerHTML = h;
+    $('#resetBtn').addEventListener('click', () => { if (confirm('Wyczyścić zapisany postęp?')) { prog = {}; save(); renderNav(); renderPlan(); } });
+  }
+
+  function renderSources() {
+    const uses = {};
+    ALL.forEach(x => x.clips.forEach(c => { const u = uses[c.v] = uses[c.v] || []; if (!u.includes(x)) u.push(x); }));
+    let h = `<h1>Źródła i uwagi</h1><p class="lead">Wszystkie fragmenty pochodzą z playlisty <a href="https://www.youtube.com/playlist?list=PLiZDfsSZ2zD0XvyD2SQzrCzzOFdU7uc06" target="_blank" rel="noopener">„Improve Climbing Technique”</a> kanału Lattice Training i odtwarzają się bezpośrednio z YouTube. Podpowiedzi, opisy, ćwiczenia i plan to nasze streszczenia po polsku, nie cytaty.</p>`;
+    h += `<ol class="srclist">` + Object.keys(SRC).map(v => `<li><a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">${esc(SRC[v])}</a><div class="muted small">W aplikacji: ${(uses[v] || []).map(x => `<a href="${href(x)}">${esc(x.n)}</a>`).join(', ') || '–'}</div></li>`).join('') + `</ol>`;
+    h += `<section class="sec"><h2>Uwagi techniczne</h2><ul class="plain">
+      <li>Odtwarzacz to oficjalny osadzony YouTube. Pasek przewijania i skróty klawiszowe YouTube są wyłączone, ale tytuł i przycisk odtwarzania po najechaniu myszą pokazuje sam YouTube – zasady serwisu nie pozwalają ich zasłonić.</li>
+      <li>Stronę trzeba otworzyć przez http(s). Plik otwarty prosto z dysku może nie odtworzyć fragmentów – uruchom w jego folderze <code>python3 -m http.server</code> i wejdź na <code>http://localhost:8000/</code> albo wrzuć plik na dowolny hosting statyczny.</li>
+      <li>Fragmenty oznaczone „wg rozdziałów” pochodzą z filmów bez transkrypcji – ich podpowiedzi to rozdziały filmu i zadania do obserwacji.</li>
+      <li>Wyceny przy poziomach i plan tygodniowy są orientacyjne.</li>
+      <li>Postęp zapisuje się tylko w tej przeglądarce.</li></ul></section>`;
+    $('#vSrc').innerHTML = h;
+  }
+
+  /* ---------- technika / moduł ---------- */
+  let item = null, ci = 0, clip = null, effB = 0, tipIdx = -2;
+
+  function showItem(it, n) {
+    const changed = item !== it;
+    showView('item');
+    item = it;
+    if (changed) {
+      const list = it.kind === 't' ? T : M, idx = list.indexOf(it);
+      const L = it.kind === 't' ? LEVELS[it.lv - 1] : null;
+      $('#iKick').innerHTML = `<span class="lv ${L ? 'l' + it.lv : 'lm'}">${L ? esc(L.short + ' · ' + L.name) : 'Moduł treningowy'}</span><span>${L ? 'Technika' : 'Moduł'} ${idx + 1} z ${list.length}</span>`;
+      $('#iName').textContent = it.n;
+      $('#iEn').textContent = it.en || ''; $('#iEn').hidden = !it.en;
+      $('#iWhy').textContent = it.why;
+      $('#howH').textContent = L ? 'Jak to zrobić' : 'Jak to wdrożyć';
+      $('#nextH').textContent = L ? 'Kiedy dalej' : 'Cel';
+      $('#how').innerHTML = it.how.map(x => `<li>${esc(x)}</li>`).join('');
+      $('#err').innerHTML = it.err.map(x => `<li>${esc(x)}</li>`).join('');
+      $('#drill').innerHTML = it.drill.map(x => `<li>${esc(x)}</li>`).join('');
+      $('#nextTxt').textContent = it.next;
+      $('#clipTabs').innerHTML = it.clips.map((c, i) => `<button type="button" data-i="${i}"><span>${esc(c.n)}</span><small>${fmt(c.a)}–${fmt(c.b)}${c.ch ? ' · wg rozdziałów' : ''}</small></button>`).join('');
+      renderStatus();
+      const prev = list[idx - 1], next = list[idx + 1] || (L ? M[0] : null);
+      $('#prevLink').hidden = !prev;
+      if (prev) { $('#prevLink').href = href(prev); $('#prevLink').innerHTML = `<small>← Poprzednia</small>${esc(prev.n)}`; }
+      $('#nextLink').hidden = !next;
+      if (next) { $('#nextLink').href = href(next); $('#nextLink').innerHTML = `<small>${next.kind !== it.kind ? 'Moduły treningowe →' : 'Następna →'}</small>${esc(next.n)}`; }
+      document.title = it.n + ' · Technika wspinaczkowa';
+      window.scrollTo(0, 0);
+    }
+    n = Math.max(0, Math.min(it.clips.length - 1, n | 0));
+    if (changed || n !== ci || !clip) { ci = n; selectClip(false); }
+  }
+
+  function renderStatus() { $$('#status button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.s === st(item.id)))); }
+
+  function selectClip(play) {
+    clip = item.clips[ci]; effB = clip.b; tipIdx = -2;
+    $$('#clipTabs button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === ci)));
+    $('#list').innerHTML = clip.tips.map((p, i) => `<button type="button" class="row" data-i="${i}"><span class="t">${fmt(p[0])}</span><span><small>${KN[p[1]][1]}</small>${esc(p[2])}</span></button>`).join('');
+    $('#chNote').hidden = !clip.ch;
+    $('#srcName').textContent = 'Lattice Training · ' + (SRC[clip.v] || '');
+    $('#ytLink').href = yt(clip.v, clip.a); $('#fbLink').href = yt(clip.v, clip.a);
+    $('#bPlay').textContent = 'Odtwórz';
+    renderMarkers(); showT(clip.a);
+    loadClip(play);
+  }
+
+  function renderMarkers() {
+    $$('#bar .mk').forEach(m => m.remove());
+    const d = Math.max(1, effB - clip.a);
+    clip.tips.forEach(p => {
+      if (p[0] > effB) return;
+      const m = document.createElement('span');
+      m.className = 'mk ' + KN[p[1]][0];
+      m.style.left = Math.max(0, Math.min(100, (p[0] - clip.a) / d * 100)) + '%';
+      $('#bar').appendChild(m);
+    });
+  }
+
+  function showT(t) {
+    let i = -1;
+    clip.tips.forEach((p, k) => { if (t >= p[0] - 0.05) i = k; });
+    if (i !== tipIdx) {
+      tipIdx = i;
+      $('#tipIdle').hidden = i >= 0;
+      if (i < 0) $('#tip').classList.add('off');
+      else {
+        const p = clip.tips[i];
+        $('#tipChip').className = 'chip ' + KN[p[1]][0]; $('#tipChip').textContent = KN[p[1]][1];
+        $('#tipTxt').textContent = p[2]; $('#tip').classList.remove('off');
+      }
+      $$('#list .row').forEach((r, k) => r.setAttribute('aria-current', String(k === i)));
+    }
+    const f = Math.max(0, Math.min(1, (t - clip.a) / Math.max(1, effB - clip.a)));
+    $('#fill').style.width = (f * 100) + '%';
+    $('#bar').setAttribute('aria-valuenow', String(Math.round(f * 100)));
+    $('#time').textContent = `${fmt(t)} / ${fmt(effB)}`;
+  }
+
+  /* ---------- odtwarzacz YouTube ---------- */
+  let player = null, ready = false, apiReady = false, apiAsked = false, failed = false, loaded = null, wantPlay = false, loop = true, rate = 1;
+
+  function askApi() {
+    if (apiAsked) return;
+    apiAsked = true;
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api'; s.async = true; s.onerror = fail;
+    document.head.appendChild(s);
+    setTimeout(() => { if (!ready) fail(); }, 10000);
+  }
+  function fail() { if (ready) return; failed = true; $('#fallback').hidden = false; }
+  window.onYouTubeIframeAPIReady = () => { apiReady = true; if (clip && !$('#vItem').hidden) create(); };
+
+  function create() {
+    if (player || !apiReady || !clip) return;
+    loaded = { v: clip.v, a: clip.a };
+    player = new YT.Player('player', {
+      videoId: clip.v,
+      playerVars: { start: clip.a, end: clip.b, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, rel: 0, playsinline: 1, cc_load_policy: 0 },
+      events: {
+        onReady: () => {
+          ready = true; failed = false; $('#fallback').hidden = true;
+          if (clip && (loaded.v !== clip.v || loaded.a !== clip.a)) cue(wantPlay);
+          else if (clip && wantPlay) player.playVideo();
+          wantPlay = false;
+        },
+        onStateChange: e => {
+          $('#bPlay').textContent = (e.data === 1 || e.data === 3) ? 'Pauza' : 'Odtwórz';
+          if (e.data === 1) { try { if (player.getPlaybackRate() !== rate) player.setPlaybackRate(rate); } catch (x) { /* brak */ } }
+          if (e.data === 0 && loop && clip) { player.seekTo(clip.a, true); player.playVideo(); }
+        },
+        onError: () => { $('#fallback').hidden = false; }
+      }
+    });
+  }
+  function cue(play) {
+    const o = { videoId: clip.v, startSeconds: clip.a, endSeconds: clip.b };
+    loaded = { v: clip.v, a: clip.a };
+    $('#fallback').hidden = !failed;
+    if (play) player.loadVideoById(o); else player.cueVideoById(o);
+  }
+  function loadClip(play) {
+    askApi();
+    if (!player) { wantPlay = play; if (apiReady) create(); return; }
+    if (!ready) { wantPlay = play; return; }
+    cue(play);
+  }
+  function pause() { if (ready) { try { player.pauseVideo(); } catch (e) { /* brak */ } } }
+  function isClipVideo() { try { const d = player.getVideoData(); return !!d && d.video_id === clip.v; } catch (e) { return false; } }
+  function seek(t) {
+    t = Math.max(clip.a, Math.min(effB - 0.2, t));
+    if (ready && !failed) {
+      if (isClipVideo()) { player.seekTo(t, true); player.playVideo(); }
+      else { loaded = { v: clip.v, a: clip.a }; player.loadVideoById({ videoId: clip.v, startSeconds: t, endSeconds: clip.b }); }
+    } else if (failed) window.open(yt(clip.v, t), '_blank', 'noopener');
+    showT(t);
+  }
+
+  setInterval(() => {
+    if (!ready || !clip || $('#vItem').hidden) return;
+    let s, t;
+    try { s = player.getPlayerState(); t = player.getCurrentTime(); } catch (e) { return; }
+    const same = isClipVideo();
+    if (same) {
+      const d = player.getDuration();
+      if (d > 0 && d < clip.b && Math.abs(effB - d) > 0.5) { effB = d; renderMarkers(); }
+    }
+    if (s === 1 && same) {
+      if (t < clip.a - 1.5) player.seekTo(clip.a, true);
+      else if (t >= effB - 0.1) { if (loop) player.seekTo(clip.a, true); else player.pauseVideo(); }
+      showT(t);
+    } else if (s === 2 && same) showT(t);
+    else if (s === 0) showT(effB);
+    else if (s === 5 || s === -1) showT(clip.a);
+  }, 150);
+
+  /* ---------- zdarzenia ---------- */
+  $('#status').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !item) return;
+    const s = +b.dataset.s; if (s) prog[item.id] = s; else delete prog[item.id];
+    save(); renderStatus(); renderNav();
+  });
+  $('#clipTabs').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !item) return;
+    const n = +b.dataset.i; if (n === ci) return;
+    ci = n; history.replaceState(null, '', `${href(item)}/${n}`); selectClip(true);
+  });
+  $('#list').addEventListener('click', e => { const r = e.target.closest('.row'); if (r && clip) seek(clip.tips[+r.dataset.i][0] + 0.05); });
+  $('#bar').addEventListener('click', e => { if (!clip) return; const r = $('#bar').getBoundingClientRect(); seek(clip.a + (e.clientX - r.left) / r.width * (effB - clip.a)); });
+  $('#bar').addEventListener('keydown', e => {
+    if (!clip || !ready) return;
+    const t = player.getCurrentTime();
+    if (e.key === 'ArrowLeft') { e.preventDefault(); seek(t - 3); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); const p = clip.tips.find(x => x[0] > t + 0.3); if (p) seek(p[0] + 0.05); }
+  });
+  $('#bPlay').addEventListener('click', () => {
+    if (!clip) return;
+    if (failed) { window.open(yt(clip.v, clip.a), '_blank', 'noopener'); return; }
+    if (!ready) { loadClip(true); return; }
+    const s = player.getPlayerState();
+    if (s === 1 || s === 3) { player.pauseVideo(); return; }
+    if (!isClipVideo()) { cue(true); return; }
+    const t = player.getCurrentTime();
+    if (t < clip.a - 0.5 || t >= effB - 0.3) player.seekTo(clip.a, true);
+    player.playVideo();
+  });
+  $('#bBack').addEventListener('click', () => { if (clip && ready && !failed) seek(player.getCurrentTime() - 3); });
+  $$('[data-rate]').forEach(b => b.addEventListener('click', () => {
+    rate = +b.dataset.rate;
+    if (ready) { try { player.setPlaybackRate(rate); } catch (e) { /* brak */ } }
+    $$('[data-rate]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  $('#bLoop').addEventListener('click', () => { loop = !loop; $('#bLoop').setAttribute('aria-pressed', String(loop)); });
+  document.addEventListener('keydown', e => {
+    if ($('#vItem').hidden || !clip || e.key !== ' ') return;
+    if (e.target.closest('button,a,summary,input,textarea,select,[contenteditable],[role=slider]')) return;
+    e.preventDefault(); $('#bPlay').click();
+  });
+
+  /* ---------- trasy ---------- */
+  function route() {
+    const p = (location.hash.slice(1) || 'plan').split('/');
+    if ((p[0] === 't' || p[0] === 'm') && BY[p[1]] && BY[p[1]].kind === p[0]) showItem(BY[p[1]], +p[2] || 0);
+    else if (p[0] === 'zrodla') { showView('src'); renderSources(); }
+    else { showView('plan'); renderPlan(); }
+    markNav();
+    if (!mq.matches) $('#toc').open = false;
+  }
+  window.addEventListener('hashchange', route);
+  if (location.protocol === 'file:') $('#fileBanner').hidden = false;
+  syncToc(); renderNav(); route();
+})();
+</script>
+</body>
+</html>
